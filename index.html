@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Tech | متجر الإلكترونيات المتميز</title>
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== NAV OVERLAY ===== -->
+<div class="nav-overlay" id="navOverlay"></div>
+
+<!-- ===== NAVBAR ===== -->
+<nav id="navbar">
+    <div class="nav-inner">
+        <a href="index.html" class="logo"><i class="fa-solid fa-microchip"></i>E-<span>Tech</span></a>
+        
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle Menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html" class="active"><i class="fa-solid fa-house"></i> الرئيسية</a></li>
+            <li><a href="index.html#products"><i class="fa-solid fa-layer-group"></i> المنتجات</a></li>
+            <li><a href="about.html"><i class="fa-solid fa-circle-info"></i> من نحن</a></li>
+            <li><a href="contact.html"><i class="fa-solid fa-headset"></i> اتصل بنا</a></li>
+        </ul>
+        
+        <button class="cart-btn" onclick="openCart()">
+            <i class="fa-solid fa-cart-shopping"></i>
+            السلة
+            <span class="cart-count" id="cartCount">0</span>
+        </button>
+    </div>
+</nav>
+
+<script>
+    // Navigation Toggle Logic
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    const navOverlay = document.getElementById('navOverlay');
+    const body = document.body;
+
+    function toggleMenu() {
+        navLinks.classList.toggle('active');
+        navOverlay.classList.toggle('active');
+        body.style.overflow = navLinks.classList.contains('active') ? 'hidden' : 'auto';
+        navToggle.querySelector('i').classList.toggle('fa-bars');
+        navToggle.querySelector('i').classList.toggle('fa-xmark');
+    }
+
+    navToggle.addEventListener('click', toggleMenu);
+    navOverlay.addEventListener('click', toggleMenu);
+
+    // Close menu when clicking on a link
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            if (navLinks.classList.contains('active')) toggleMenu();
+        });
+    });
+
+    // Scroll effect for Navbar
+    window.addEventListener('scroll', () => {
+        const nav = document.getElementById('navbar');
+        if (window.scrollY > 50) {
+            nav.classList.add('scrolled');
+        } else {
+            nav.classList.remove('scrolled');
+        }
+    });
+
+    // Basic Cart Toast logic (if used)
+    function openCart() {
+        showToast('السلة قيد التطوير!');
+    }
+
+    function showToast(msg) {
+        let toast = document.getElementById('cartToast');
+        if(!toast) {
+            toast = document.createElement('div');
+            toast.id = 'cartToast';
+            toast.className = 'toast';
+            document.body.appendChild(toast);
+        }
+        toast.innerHTML = `<i class="fa-solid fa-info-circle"></i> ${msg}`;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+</script>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+        <div class="hero-badge">
+            <i class="fa-solid fa-bolt"></i>
+            أحدث التقنيات العالمية - 2026
+        </div>
+        <h1>
+            اكتشف <span class="gradient-text">عالم</span><br>الإلكترونيات المتميز
+        </h1>
+        <p>تسوق بثقة مع أفضل براندات التقنية — Sony، Xbox، Samsung وأكثر.<br>ضمان معتمد، توصيل سريع، وأسعار لا تُنافَس.</p>
+        <div class="hero-btns">
+            <a href="#products" class="btn btn-primary">
+                <i class="fa-solid fa-fire"></i>
+                تسوق الآن
+            </a>
+            <a href="about.html" class="btn btn-outline">
+                <i class="fa-solid fa-play"></i>
+                اعرف أكثر
+            </a>
+        </div>
+        <div class="hero-stats">
+            <div class="stat">
+                <div class="stat-num">500+</div>
+                <div class="stat-label"><i class="fa-solid fa-box"></i> منتج متاح</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">50K+</div>
+                <div class="stat-label"><i class="fa-solid fa-users"></i> عميل راضٍ</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">15+</div>
+                <div class="stat-label"><i class="fa-solid fa-award"></i> براند عالمي</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== BRANDS ===== -->
+<section>
+    <div class="section-header">
+        <div class="section-tag"><i class="fa-solid fa-star"></i> براندات مختارة</div>
+        <h2>شركاؤنا العالميون</h2>
+        <p>نتعامل مع أقوى براندات التكنولوجيا في العالم لنقدم لك الأفضل دائماً</p>
+    </div>
+    <div class="brands">
+        <div class="brands-grid">
+            <div class="brand-card sony">
+                <i class="fa-brands fa-playstation brand-icon"></i>
+                <div class="brand-name">SONY</div>
+                <div class="brand-desc">ابتكار لا حدود له — من PlayStation إلى أجهزة الصوت والصورة الاحترافية</div>
+            </div>
+            <div class="brand-card xbox">
+                <i class="fa-brands fa-xbox brand-icon"></i>
+                <div class="brand-name">XBOX</div>
+                <div class="brand-desc">قوة تفوق الخيال — Xbox Series X مع Game Pass لآلاف الألعاب</div>
+            </div>
+            <div class="brand-card samsung">
+                <i class="fa-solid fa-tv brand-icon"></i>
+                <div class="brand-name">SAMSUNG</div>
+                <div class="brand-desc">تجربة بصرية استثنائية — شاشات QLED وتقنية 8K المتطورة</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FEATURES STRIP ===== -->
+<div class="features-strip">
+    <div class="features-grid">
+        <div class="feature-item">
+            <div class="feature-icon"><i class="fa-solid fa-truck-fast"></i></div>
+            <div>
+                <div class="feature-title">توصيل مجاني</div>
+                <div class="feature-sub">للطلبات فوق 300 ر.س</div>
+            </div>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <div>
+                <div class="feature-title">ضمان رسمي</div>
+                <div class="feature-sub">سنتين على جميع الأجهزة</div>
+            </div>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon"><i class="fa-solid fa-rotate-left"></i></div>
+            <div>
+                <div class="feature-title">إرجاع مجاني</div>
+                <div class="feature-sub">خلال 15 يوم من الاستلام</div>
+            </div>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon"><i class="fa-solid fa-headset"></i></div>
+            <div>
+                <div class="feature-title">دعم 24/7</div>
+                <div class="feature-sub">فريق متخصص على مدار الساعة</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== PRODUCTS ===== -->
+<section id="products">
+    <div class="section-header">
+        <div class="section-tag"><i class="fa-solid fa-layer-group"></i> مجموعتنا</div>
+        <h2>أحدث المنتجات</h2>
+        <p>منتجات أصلية 100% مع ضمان رسمي وأفضل الأسعار</p>
+    </div>
+    <div class="products">
+        <div class="products-grid">
+
+            <!-- PS5 -->
+            <div class="product-card">
+                <div class="product-badge badge-hot"><i class="fa-solid fa-fire"></i> الأكثر مبيعاً</div>
+                <div class="product-img-wrap">
+                    <img src="https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?auto=format&fit=crop&w=500&q=80" alt="PS5">
+                </div>
+                <div class="product-info">
+                    <div class="product-brand"><i class="fa-brands fa-playstation"></i> SONY</div>
+                    <div class="product-name">Sony PlayStation 5</div>
+                    <div class="product-stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <span>(1.4K تقييم)</span>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">2,499 ر.س</div>
+                        <button class="add-cart-btn" onclick="addToCart('PlayStation 5')">
+                            <i class="fa-solid fa-cart-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DualSense -->
+            <div class="product-card">
+                <div class="product-badge badge-new"><i class="fa-solid fa-sparkles"></i> جديد</div>
+                <div class="product-img-wrap">
+                    <img src="ps5_controller.png" alt="DualSense Controller">
+                </div>
+                <div class="product-info">
+                    <div class="product-brand"><i class="fa-brands fa-playstation"></i> SONY</div>
+                    <div class="product-name">DualSense Wireless Controller</div>
+                    <div class="product-stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        <i class="fa-regular fa-star"></i>
+                        <span>(867 تقييم)</span>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">299 ر.س</div>
+                        <button class="add-cart-btn" onclick="addToCart('DualSense Controller')">
+                            <i class="fa-solid fa-cart-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Xbox Series X -->
+            <div class="product-card">
+                <div class="product-badge badge-hot"><i class="fa-solid fa-fire"></i> رائج</div>
+                <div class="product-img-wrap">
+                    <img src="xbox_console.png" alt="Xbox Series X">
+                </div>
+                <div class="product-info">
+                    <div class="product-brand"><i class="fa-brands fa-xbox"></i> XBOX</div>
+                    <div class="product-name">Xbox Series X Console</div>
+                    <div class="product-stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <span>(2.1K تقييم)</span>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">2,299 ر.س</div>
+                        <button class="add-cart-btn" onclick="addToCart('Xbox Series X')">
+                            <i class="fa-solid fa-cart-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sony BRAVIA TV -->
+            <div class="product-card">
+                <div class="product-badge badge-sale"><i class="fa-solid fa-tag"></i> عرض</div>
+                <div class="product-img-wrap">
+                    <img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=500&q=80" alt="Sony TV">
+                </div>
+                <div class="product-info">
+                    <div class="product-brand"><i class="fa-solid fa-tv"></i> SONY</div>
+                    <div class="product-name">Sony BRAVIA XR 4K OLED 65"</div>
+                    <div class="product-stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star-half-stroke"></i>
+                        <span>(430 تقييم)</span>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">4,500 ر.س</div>
+                        <button class="add-cart-btn" onclick="addToCart('Sony BRAVIA TV')">
+                            <i class="fa-solid fa-cart-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ===== REVIEWS ===== -->
+<section>
+    <div class="section-header">
+        <div class="section-tag"><i class="fa-solid fa-comments"></i> تقييمات</div>
+        <h2>ماذا يقول عملاؤنا؟</h2>
+        <p>آراء حقيقية من عملائنا المميزين حول تجربة التسوق معنا</p>
+    </div>
+    <div class="reviews-section">
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="reviewer-avatar">م</div>
+                    <div>
+                        <div class="reviewer-name">محمد العتيبي</div>
+                        <div class="reviewer-date"><i class="fa-regular fa-calendar"></i> مارس 2026</div>
+                    </div>
+                </div>
+                <div class="review-stars">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+                <p class="review-text">أفضل متجر إلكترونيات تعاملت معه. وصلني جهاز PS5 في يومين وكان مغلفاً بشكل احترافي جداً. سأعود للشراء مجدداً!</p>
+            </div>
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="reviewer-avatar" style="background: linear-gradient(135deg, #107c10, #52c41a);">س</div>
+                    <div>
+                        <div class="reviewer-name">سارة أحمد</div>
+                        <div class="reviewer-date"><i class="fa-regular fa-calendar"></i> فبراير 2026</div>
+                    </div>
+                </div>
+                <div class="review-stars">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+                <p class="review-text">اشتريت Xbox Series X هدية لأخي، والمنتج أصلي 100% مع ضمان رسمي. خدمة العملاء كانت متعاونة جداً في الرد على استفساراتي.</p>
+            </div>
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="reviewer-avatar" style="background: linear-gradient(135deg, #1428a0, #3b82f6);">خ</div>
+                    <div>
+                        <div class="reviewer-name">خالد منصور</div>
+                        <div class="reviewer-date"><i class="fa-regular fa-calendar"></i> يناير 2026</div>
+                    </div>
+                </div>
+                <div class="review-stars">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    <i class="fa-regular fa-star"></i>
+                </div>
+                <p class="review-text">أسعار منافسة جداً مقارنة بالسوق، وشاشة Sony BRAVIA التي اشتريتها تجاوزت توقعاتي. جودة الصورة مذهلة.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <a href="index.html" class="logo">E-<span>Tech</span></a>
+            <p>متجرك الأول والموثوق لأفضل منتجات الإلكترونيات العالمية. نقدم أصالة المنتج، سرعة التوصيل، وتجربة تسوق لا مثيل لها.</p>
+            <div class="footer-social">
+                <a href="#" class="social-link"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="#" class="social-link"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="social-link"><i class="fa-brands fa-snapchat"></i></a>
+                <a href="#" class="social-link"><i class="fa-brands fa-tiktok"></i></a>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h4>روابط سريعة</h4>
+            <ul class="footer-links">
+                <li><a href="index.html"><i class="fa-solid fa-chevron-left"></i> الرئيسية</a></li>
+                <li><a href="index.html#products"><i class="fa-solid fa-chevron-left"></i> المنتجات</a></li>
+                <li><a href="about.html"><i class="fa-solid fa-chevron-left"></i> من نحن</a></li>
+                <li><a href="contact.html"><i class="fa-solid fa-chevron-left"></i> اتصل بنا</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>تواصل معنا</h4>
+            <ul class="footer-links">
+                <li><a href="#"><i class="fa-solid fa-phone"></i> 920-000-000</a></li>
+                <li><a href="#"><i class="fa-solid fa-envelope"></i> info@etech.sa</a></li>
+                <li><a href="#"><i class="fa-solid fa-location-dot"></i> الرياض، المملكة العربية السعودية</a></li>
+                <li><a href="#"><i class="fa-solid fa-clock"></i> السبت - الخميس 9ص - 10م</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <i class="fa-solid fa-copyright"></i> 2026 E-Tech Store — جميع الحقوق محفوظة
+    </div>
+</footer>
+
+<!-- Toast Notification -->
+<div class="toast" id="toast">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toastMsg"></span>
+</div>
+
+<script>
+    let cartCount = 0;
+
+    function addToCart(name) {
+        cartCount++;
+        document.getElementById('cartCount').textContent = cartCount;
+        const toast = document.getElementById('toast');
+        document.getElementById('toastMsg').textContent = 'تمت إضافة ' + name + ' إلى سلة التسوق!';
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    function openCart() {
+        alert('سلة التسوق: ' + cartCount + ' منتج');
+    }
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    });
+</script>
+</body>
+</html>

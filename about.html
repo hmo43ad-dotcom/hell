@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>من نحن | E-Tech Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== NAV OVERLAY ===== -->
+<div class="nav-overlay" id="navOverlay"></div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+    <div class="nav-inner">
+        <a href="index.html" class="logo"><i class="fa-solid fa-microchip"></i>E-<span>Tech</span></a>
+        
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle Menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html"><i class="fa-solid fa-house"></i> الرئيسية</a></li>
+            <li><a href="index.html#products"><i class="fa-solid fa-layer-group"></i> المنتجات</a></li>
+            <li><a href="about.html" class="active"><i class="fa-solid fa-circle-info"></i> من نحن</a></li>
+            <li><a href="contact.html"><i class="fa-solid fa-headset"></i> اتصل بنا</a></li>
+        </ul>
+        
+        <a href="index.html" class="shop-now-btn">
+            <i class="fa-solid fa-cart-shopping"></i> تسوق الآن
+        </a>
+    </div>
+</nav>
+
+<script>
+    // Navigation Toggle Logic
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    const navOverlay = document.getElementById('navOverlay');
+    const body = document.body;
+
+    function toggleMenu() {
+        navLinks.classList.toggle('active');
+        navOverlay.classList.toggle('active');
+        body.style.overflow = navLinks.classList.contains('active') ? 'hidden' : 'auto';
+        navToggle.querySelector('i').classList.toggle('fa-bars');
+        navToggle.querySelector('i').classList.toggle('fa-xmark');
+    }
+
+    navToggle.addEventListener('click', toggleMenu);
+    navOverlay.addEventListener('click', toggleMenu);
+
+    // Close menu when clicking on a link
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            if (navLinks.classList.contains('active')) toggleMenu();
+        });
+    });
+
+    // Scroll effect for Navbar
+    window.addEventListener('scroll', () => {
+        const nav = document.getElementById('navbar');
+        if (window.scrollY > 50) {
+            nav.classList.add('scrolled');
+        } else {
+            nav.classList.remove('scrolled');
+        }
+    });
+</script>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+    <div>
+        <div class="page-tag"><i class="fa-solid fa-circle-info"></i> قصتنا</div>
+        <h1>نحن <span class="gradient-text">E-Tech</span></h1>
+        <p>وجهتك الأولى لاكتشاف عالم الإلكترونيات — نقدم الأصالة، الابتكار، والخدمة المتميزة منذ 2019</p>
+    </div>
+</div>
+
+<!-- STORY -->
+<section class="story">
+    <div class="story-grid">
+        <div class="story-img">
+            <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=700&q=80" alt="Our Story">
+            <div class="story-badge"><i class="fa-solid fa-calendar-check"></i> منذ 2019</div>
+        </div>
+        <div class="story-content">
+            <h2>قصتنا بدأت <span class="gradient-text">بشغف حقيقي</span></h2>
+            <p>انطلقنا عام 2019 من رؤية واضحة: توفير تجربة تسوق إلكترونيات لا مثيل لها في المملكة العربية السعودية. بدأنا بمتجر صغير ونمونا لنصبح واحداً من أكبر البائعين المعتمدين لمنتجات Sony و Xbox و Samsung.</p>
+            <p>نؤمن بأن التكنولوجيا يجب أن تكون في متناول الجميع — بجودة مضمونة وأسعار منافسة وخدمة تجعلك تعود إلينا دائماً.</p>
+            <div class="story-highlights">
+                <div class="highlight-item"><i class="fa-solid fa-check-circle"></i> وكيل معتمد رسمياً من Sony و Xbox</div>
+                <div class="highlight-item"><i class="fa-solid fa-check-circle"></i> أكثر من 50,000 عميل راضٍ في السعودية</div>
+                <div class="highlight-item"><i class="fa-solid fa-check-circle"></i> فريق دعم متخصص يعمل 24/7</div>
+                <div class="highlight-item"><i class="fa-solid fa-check-circle"></i> ضمان لمدة سنتين على جميع الأجهزة</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-section">
+    <div class="stats-grid">
+        <div class="stat-item">
+            <span class="stat-icon"><i class="fa-solid fa-users"></i></span>
+            <span class="stat-num">50K+</span>
+            <div class="stat-label">عميل راضٍ</div>
+        </div>
+        <div class="stat-item">
+            <span class="stat-icon"><i class="fa-solid fa-box-open"></i></span>
+            <span class="stat-num">500+</span>
+            <div class="stat-label">منتج متاح</div>
+        </div>
+        <div class="stat-item">
+            <span class="stat-icon"><i class="fa-solid fa-award"></i></span>
+            <span class="stat-num">15</span>
+            <div class="stat-label">جائزة التميز</div>
+        </div>
+        <div class="stat-item">
+            <span class="stat-icon"><i class="fa-solid fa-calendar"></i></span>
+            <span class="stat-num">7</span>
+            <div class="stat-label">سنوات خبرة</div>
+        </div>
+    </div>
+</div>
+
+<!-- VALUES -->
+<section class="values">
+    <div class="section-header">
+        <div class="section-tag"><i class="fa-solid fa-gem"></i> قيمنا</div>
+        <h2>ما الذي يُميّزنا؟</h2>
+        <p>مبادئنا الراسخة التي تقود كل قرار نتخذه</p>
+    </div>
+    <div class="values-grid">
+        <div class="value-card">
+            <div class="value-icon"><i class="fa-solid fa-certificate"></i></div>
+            <h3>الأصالة المضمونة</h3>
+            <p>جميع منتجاتنا أصلية 100% من الموزعين المعتمدين. لا مجال للمنتجات المقلدة.</p>
+        </div>
+        <div class="value-card">
+            <div class="value-icon"><i class="fa-solid fa-handshake"></i></div>
+            <h3>الشفافية الكاملة</h3>
+            <p>أسعار واضحة بلا رسوم خفية، وسياسة إرجاع مرنة تضمن رضاك التام.</p>
+        </div>
+        <div class="value-card">
+            <div class="value-icon"><i class="fa-solid fa-bolt"></i></div>
+            <h3>السرعة والكفاءة</h3>
+            <p>توصيل خلال 24-48 ساعة لمعظم المناطق في المملكة العربية السعودية.</p>
+        </div>
+        <div class="value-card">
+            <div class="value-icon"><i class="fa-solid fa-heart"></i></div>
+            <h3>خدمة من القلب</h3>
+            <p>فريقنا خبير ومتحمس لمساعدتك في اختيار المنتج المثالي لاحتياجاتك.</p>
+        </div>
+    </div>
+</section>
+
+<!-- TEAM -->
+<section class="team">
+    <div class="section-header">
+        <div class="section-tag"><i class="fa-solid fa-people-group"></i> فريقنا</div>
+        <h2>الفريق المحترف</h2>
+        <p>المواهب التي تجعل E-Tech المتجر الأمثل لك</p>
+    </div>
+    <div class="team-grid">
+        <div class="team-card">
+            <div class="team-avatar" style="background: linear-gradient(135deg, #3b82f6, #06b6d4);">أ</div>
+            <div class="team-name">أحمد الغامدي</div>
+            <div class="team-role"><i class="fa-solid fa-crown"></i> المؤسس والرئيس التنفيذي</div>
+            <div class="team-bio">رؤيوي تقني بخبرة 12 عاماً في قطاع الإلكترونيات والتجارة الإلكترونية</div>
+        </div>
+        <div class="team-card">
+            <div class="team-avatar" style="background: linear-gradient(135deg, #107c10, #52c41a);">ن</div>
+            <div class="team-name">نورة الشمري</div>
+            <div class="team-role"><i class="fa-solid fa-bullhorn"></i> مديرة التسويق</div>
+            <div class="team-bio">خبيرة في بناء العلامات التجارية وتجربة المستخدم في قطاع الإلكترونيات</div>
+        </div>
+        <div class="team-card">
+            <div class="team-avatar" style="background: linear-gradient(135deg, #f59e0b, #ef4444);">خ</div>
+            <div class="team-name">خالد العتيبي</div>
+            <div class="team-role"><i class="fa-solid fa-headset"></i> مدير خدمة العملاء</div>
+            <div class="team-bio">متخصص في رضا العملاء وحل المشكلات التقنية بسرعة واحترافية</div>
+        </div>
+        <div class="team-card">
+            <div class="team-avatar" style="background: linear-gradient(135deg, #8b5cf6, #3b82f6);">س</div>
+            <div class="team-name">سارة المطيري</div>
+            <div class="team-role"><i class="fa-solid fa-boxes-stacked"></i> مديرة المخزون</div>
+            <div class="team-bio">تضمن توافر المنتجات الأكثر طلباً في المستودع دائماً</div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <a href="index.html" class="logo">E-<span>Tech</span></a>
+            <p>متجرك الأول والموثوق لأفضل منتجات الإلكترونيات العالمية. نقدم أصالة المنتج، سرعة التوصيل، وتجربة تسوق لا مثيل لها.</p>
+            <div class="footer-social">
+                <a href="#" class="social-link"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="#" class="social-link"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="social-link"><i class="fa-brands fa-snapchat"></i></a>
+                <a href="#" class="social-link"><i class="fa-brands fa-tiktok"></i></a>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h4>روابط سريعة</h4>
+            <ul class="footer-links">
+                <li><a href="index.html"><i class="fa-solid fa-chevron-left"></i> الرئيسية</a></li>
+                <li><a href="index.html#products"><i class="fa-solid fa-chevron-left"></i> المنتجات</a></li>
+                <li><a href="about.html"><i class="fa-solid fa-chevron-left"></i> من نحن</a></li>
+                <li><a href="contact.html"><i class="fa-solid fa-chevron-left"></i> اتصل بنا</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>تواصل معنا</h4>
+            <ul class="footer-links">
+                <li><a href="#"><i class="fa-solid fa-phone"></i> 920-000-000</a></li>
+                <li><a href="#"><i class="fa-solid fa-envelope"></i> info@etech.sa</a></li>
+                <li><a href="#"><i class="fa-solid fa-location-dot"></i> الرياض، المملكة العربية السعودية</a></li>
+                <li><a href="#"><i class="fa-solid fa-clock"></i> السبت - الخميس 9ص - 10م</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <i class="fa-solid fa-copyright"></i> 2026 E-Tech Store — جميع الحقوق محفوظة
+    </div>
+</footer>
+
+</body>
+</html>
